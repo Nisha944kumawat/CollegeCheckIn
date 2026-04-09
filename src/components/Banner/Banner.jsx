@@ -6,7 +6,7 @@ const logos = Array.from({ length: 12 }, (_, i) =>
   new URL(`./lg${i + 1}.png`, import.meta.url).href
 );
 
-const Banner = ({ setShowForm }) => {
+const Banner = ({ showForm, setShowForm }) => {
 const [name, setName] = useState("");
 const [phone, setPhone] = useState("");
 const [email, setEmail] = useState("");
@@ -23,18 +23,10 @@ const [selectedCollege, setSelectedCollege] = useState("");
 const [selectedCourse, setSelectedCourse] = useState("");
 
 const colleges = [
-  "Manipal Academy of Higher Education",
-  "Amity University",
-  "DY Patil University",
-  "Manipal University",
-  "Lovely Professional University",
-  "UPES",
-  "Jain University",
-  "Sharda University",
-  "Parul University",
-  "Chandigarh University",
-  "MIT Pune",
-  "Sikkim Manipal University"
+  "Ug",
+  "Pg",
+  "Diploma",
+  "Certificate"
 ];
 
 const courses = [
@@ -49,6 +41,16 @@ const courses = [
   "MCA",
   "Other"
 ];
+
+const [isMobile, setIsMobile] = useState(window.innerWidth < 768);
+
+useEffect(() => {
+  const handleResize = () => {
+    setIsMobile(window.innerWidth < 768);
+  };
+  window.addEventListener("resize", handleResize);
+  return () => window.removeEventListener("resize", handleResize);
+}, []);
   useEffect(() => {
     const interval = setInterval(() => {
       setTime((prev) => {
@@ -75,14 +77,15 @@ const courses = [
     return () => clearInterval(interval);
   }, []);
 const handleSubmit = async () => {
-  const data = {
-    name: name,
-    email: email,
-    phone: phone,
-    course: selectedCourse,
-    message: "Admission enquiry", 
-    query_for: "Admission"
-  };
+const data = {
+  name: name,
+  email: email,
+  phone: phone,
+  program: selectedCollege,   // 🔥 ye add kiya
+  course: selectedCourse,
+  message: "Admission enquiry",
+  query_for: "Admission"
+};
 
   try {
     const res = await fetch("https://admin.collegecheckin.com/api/v1/home/contact", {
@@ -108,8 +111,15 @@ const handleSubmit = async () => {
   }
 };
   return (
+    <>
+    {/* MODAL FORM */}
+    {showForm && (
     <section className="banner">
       <div className="container">
+            {/* ✅ CLOSE BUTTON YAHA ADD KARO */}
+    <button className="close-btns" onClick={() => setShowForm(false)}>
+      &times;
+    </button>
         <div className="row align-items-center gy-4">
 
           {/* LEFT SIDE */}
@@ -145,8 +155,11 @@ const handleSubmit = async () => {
               <p className="timer-title">Application closes in</p>
             </div>
 
-            <button className="register-btn" onClick={() => setShowForm(true)}>
-              Register Now →
+           <button 
+                  className="register-btn" 
+                    onClick={() => window.location.href = "tel:9950000686"}
+>
+                     Get Free Counseling →
             </button>
           </div>
 
@@ -157,88 +170,101 @@ const handleSubmit = async () => {
     <h4>Admission Open for 2026</h4>
 
     <input type="text" placeholder="Your Name"  value={name}
-  onChange={(e) => setName(e.target.value)} />
+  onChange={(e) => setName(e.target.value)} 
+    className={name ? "filled-input" : ""}
+  />
     <input type="text" placeholder="Enter your mobile number"  value={phone}
-  onChange={(e) => setPhone(e.target.value)}/>
+  onChange={(e) => setPhone(e.target.value)}
+    className={phone ? "filled-input" : ""}
+  />
   <input 
   type="email" 
   placeholder="Enter your email" 
   value={email}
   onChange={(e) => setEmail(e.target.value)}
+  className={email ? "filled-input" : ""}
 />
 
 
-    {/* COLLEGE DROPDOWN */}
-    <div className="custom-dropdown">
-      <div
-        className="dropdown-selected"
-        onClick={() => setCollegeOpen(!collegeOpen)}
-      >
-        {selectedCollege || "Select a college"}
-      </div>
+{/* ===== PROGRAM DROPDOWN ===== */}
+<div className={`custom-dropdown ${collegeOpen ? "active" : ""}`}>
 
-      {collegeOpen && (
-        <ul className="dropdown-list">
-          {colleges.map((college, index) => (
-            <li
-              key={index}
-              onClick={() => {
-                setSelectedCollege(college);
-                setCollegeOpen(false);
-              }}
-            >
-              {college}
-            </li>
-          ))}
-        </ul>
-      )}
-    </div>
+  {/* CLICK AREA */}
+  <div
+    className={`dropdown-selected ${selectedCollege ? "filled" : ""}`}
+    onClick={() => {
+      setCollegeOpen(!collegeOpen);
+      setCourseOpen(false); // optional
+    }}
+  >
+    {selectedCollege || "Select Program"}
+  </div>
 
-    {/* COURSE DROPDOWN */}
-    <div className="custom-dropdown">
-      <div
-        className="dropdown-selected"
-        onClick={() => setCourseOpen(!courseOpen)}
-      >
-        {selectedCourse || "Select a course"}
-      </div>
+  {/* DROPDOWN LIST */}
+  {collegeOpen && (
+    <ul className="dropdown-list">
+      {colleges.map((item, index) => (
+        <li
+          key={index}
+          onClick={() => {
+            setSelectedCollege(item);
+            setCollegeOpen(false);
+          }}
+        >
+          {item}
+        </li>
+      ))}
+    </ul>
+  )}
+</div>
 
-      {courseOpen && (
-        <ul className="dropdown-list">
-          {courses.map((course, index) => (
-            <li
-              key={index}
-              onClick={() => {
-                setSelectedCourse(course);
-                setCourseOpen(false);
-              }}
-            >
-              {course}
-            </li>
-          ))}
-        </ul>
-      )}
-    </div>
+
+{/* ===== COURSE DROPDOWN ===== */}
+<div className={`custom-dropdown ${courseOpen ? "active" : ""}`}>
+
+  <div
+    className={`dropdown-selected ${selectedCourse ? "filled" : ""}`}
+    onClick={() => {
+      setCourseOpen(!courseOpen);
+      setCollegeOpen(false); // optional
+    }}
+  >
+    {selectedCourse || "Select Course"}
+  </div>
+
+  {courseOpen && (
+    <ul className="dropdown-list">
+      {courses.map((item, index) => (
+        <li
+          key={index}
+          onClick={() => {
+            setSelectedCourse(item);
+            setCourseOpen(false);
+          }}
+        >
+          {item}
+        </li>
+      ))}
+    </ul>
+  )}
+</div>
 
     <button className="submit-btn" onClick={handleSubmit}>Submit</button>
-    {/* DISCLAIMER TEXT */}
-<p className="form-disclaimer">
-  I authorise a representative to contact me via Email/SMS/WhatsApp/Call. 
-  This will override on DND/NDNC
-</p>
+
 
 <p className="form-terms">
-  By filling this form, you agree to the <span>Apna Advantage T&C</span> and <span>Privacy Policy</span>
+  By filling this form, you agree to the <span>College Check In T&C</span> and <span>Privacy Policy</span>
 </p>
 
   </div>
 </div>
 
-        </div>
+</div>
       </div>
-    <LogoSlider logos={logos} />
 
     </section>
+    )}
+    </>
   );
 };
 

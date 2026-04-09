@@ -23,9 +23,9 @@ function App() {
         {/* HOME PAGE */}
         <Route path="/" element={
           <>
-            <Banner setShowForm={setShowForm} />
-            <Advantages showForm={showForm} setShowForm={setShowForm} />
             <CollegeSection setShowForm={setShowForm}/>
+            <Banner showForm={showForm} setShowForm={setShowForm} />
+            <Advantages setShowForm={setShowForm} />
             <ApnaAdvantage />
             <Testimonials setShowForm={setShowForm} />
             <ApnaBenefits setShowForm={setShowForm} />

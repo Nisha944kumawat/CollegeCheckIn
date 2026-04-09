@@ -1,20 +1,71 @@
 .banner {
-  background: white;
-  color: rgb(8, 8, 8);
-  padding: 50px 0;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100vh;
+
+  background: rgba(0, 0, 0, 0.5); /* 👈 DARK OVERLAY (important) */
+  
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  z-index: 9999;
+  padding: 15px;
+}
+.banner .container {
+ 
+  background-color: #ffffff;
+  border-radius: 16px;
+ display: flex;
+  gap: 12px;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  max-width: 550px;
+  max-height: 70vh;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+
   position: relative;
-  overflow: hidden;   /* 👈 CHANGE THIS */
-  margin-top: 0px;  
+  overflow: hidden; /* 👈 clean edges */
+  padding: 20px;
+}
+.close-btns {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+
+  background: white;
+  color: #044E72 !important;
+
+  border: none;
+  font-size: 25px;
+  padding: 4px 7px;
+
+  border-radius: 50%;
+  cursor: pointer;
 }
 
 /* LEFT */
 .banner-left h1 {
-  font-size: 42px;
+  font-size: 23px;
   font-weight: 600;
-  line-height: 1;
+  line-height: 1.2;
+}
+.banner-left {
+  flex: 1;
+
+  /* ❌ remove this */
+  /* transform: scale(0.85); */
+
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;  /* 🔥 top pe le aayega */
+  margin-top: -10px; /* thoda aur upar chahiye to -15px bhi kar sakti ho */
 }
 .logo-img {
-  height: 70px;   /* 👈 isko kam ya zyada adjust kar sakti ho */
+  height: 50px;   /* 👈 isko kam ya zyada adjust kar sakti ho */
   width: auto;
   object-fit: contain;
 }
@@ -24,7 +75,7 @@
 }
 
 .logo-text {
-  font-size: 40px;
+  font-size: 20px;
   font-weight: bold;
   color: #044E72;
 }
@@ -34,44 +85,47 @@
 }
 
 .naac {
-  margin-top: 15px;
+  margin-top: 7px;
   color: #044E72;
-  font-size: 14px;
+  font-size: 17px;
   letter-spacing: 1px;
   font-weight: bold;
 }
 
 /* TIMER */
 .timer {
-  margin-top: 25px;
+  margin-top: 10px;
   color:white;
 }
 
 .timer-title {
   color: black;
-   margin-top: 10px;
+   margin-top: 6px;
+   font-size: 10px;
 }
 
 .time-box {
   display: flex;
-  gap: 20px;
-  margin-top: 10px;
+  gap: 12px;
+  margin-top: 5px;
 }
 .time-box p {
-  font-size: 12px;
+  font-size: 18px;
   margin: 0; 
+  font-weight: bold;
    /* 👈 YE MAIN FIX HAI */
 }
 
 .time-box div {
   background: #044E72;
-  padding: 5px ;
+  padding: 8px ;
   border-radius: 8px;
   text-align: center;
+  padding: 3px 8px; /* ↓ adjusted */
 }
 
 .time-box span {
-  font-size: 28px;
+  font-size: 22px;
   font-weight: bold;
 }
 
@@ -81,14 +135,15 @@
 
 /* BUTTON */
 .register-btn {
-  margin-top: 10px;
+  margin-top: 3px;
   background: #044E72;
   color: white;
   border: none;
-  padding: 12px 28px;
+  padding: 10px 22px;
   border-radius: 8px;
   font-weight: bold;
   transition: 0.3s;
+  font-size: 18px;
 }
 
 .register-btn:hover {
@@ -101,41 +156,51 @@
 /* FORM */
 .form-box {
   background: #f5f5f5;
-  padding: 30px;
-  border-radius: 15px;
+  padding: 12px;
+  border-radius: 8px;
   color: black;
-  max-width: 420px;  
+ 
   margin: auto; 
   z-index: 10;   /* 👈 ADD THIS */
+   flex: 1;
+  max-width: 300px;
+  transform: scale(0.85);  /* 🔥 shrink form */
+  transform-origin: right center;
+  margin: 0;
+  margin-right: 25px;  
 }
 
 .form-box h4 {
-  margin-bottom: 20px;
+  margin-bottom: 8px;
+  font-size: 14px;
 }
 
 .form-box input,
 .form-box select {
   width: 100%;
-  margin-bottom: 15px;
-  padding: 12px;
-  border-radius: 8px;
+  background: white;
+  margin-bottom: 8px;
+  padding: 7px;
+  font-size: 12px;
+  border-radius: 6px;
   border: 1px solid #ccc;
 }
-.form-box select:focus,
-.form-box input:focus {
-  outline: none !important;
-  box-shadow: none !important;
-  border: 1px solid #044E72 !important; /* normal border */
-}
+
+
 .custom-dropdown {
   position: relative;
   width: 100%;
-  margin-bottom: 15px;
+  margin-bottom: 8px;
+}
+.form-box input,
+.custom-dropdown {
+  margin-bottom: 8px;
 }
 
 .dropdown-selected {
-  padding: 12px;
-  border-radius: 8px;
+  padding: 7px;
+  font-size: 12px;
+  border-radius: 6px;
   border: 1px solid #ccc;
   background: white;
   cursor: pointer;
@@ -149,47 +214,95 @@
   max-height: 180px;
   overflow-y: auto;
   background: white;
-  border-radius: 8px;
+  border-radius: 6px;
   border: 1px solid #ccc;
   z-index: 9999;
+  list-style: none;   /* 🔥 ye line main fix hai */
+  margin: 0;
+  padding: 0;
 }
 
 .dropdown-list li {
-  padding: 10px;
+  padding:6px 8px;
+  margin: 0;
+  font-size: 12px;
   cursor: pointer;
+  line-height: 1.2;
 }
 
 .dropdown-list li:hover {
-  background: #044E72;
+  background: #73c6f0;
   color: white;
+  font-size: 12px;
+}
+
+
+/* INPUT + DROPDOWN BASE */
+.form-box input,
+.dropdown-selected {
+  width: 100%;
+  background: white;
+  margin-bottom: 8px;
+  padding: 7px;
+  font-size: 12px;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+}
+.form-box input {
+  appearance: none;
+  -webkit-appearance: none;
+  -moz-appearance: none;
+}
+/* INPUT FOCUS */
+.form-box input:focus {
+  outline: none;
+  border: 1px solid #044E72;
+  background: #eef2f7;
+}
+
+/* DROPDOWN OPEN */
+.custom-dropdown.active .dropdown-selected {
+  border: 1px solid #044E72;
+  background: #eef2f7;
+}
+
+/* FILLED STATE (MOST IMPORTANT) */
+.filled-input,
+.dropdown-selected.filled {
+  background: #eef2f7 !important;
+  border: 1px solid #ccc;
 }
 .submit-btn {
   width: 100%;
-  padding: 12px;
+  padding: 10px;
   background: #044E72;
   color: white;
   border: none;
   border-radius: 8px;
+  font-size: 14px;
+  margin-top: -8px; 
 }
 .submit-btn:hover {
   width: 100%;
-  padding: 12px;
+  padding: 10px;
+  font-size: 14px;
   background: white;
   color: #044E72;
   border: #044E72 solid 2px;
   border-radius: 8px;
+  
 }
 .form-disclaimer {
-  font-size: 12px;
+  font-size: 11px;
   color: #777;
   margin-top: 10px;
   line-height: 1.5;
 }
 
 .form-terms {
-  font-size: 12px;
+  font-size: 13px;
   color: #777;
-  margin-top: 5px;
+  margin-top: 1px;
   line-height: 1.5;
 }
 
@@ -220,16 +333,104 @@
   cursor: pointer;
 }
 @media (max-width: 768px) {
+
+  /* container vertical ho jaye */
+  .banner .container {
+    flex-direction: column;
+    align-items: center;
+    max-height: 90vh;
+    overflow-y: auto;
+    padding: 15px;
+  }
+
+  /* LEFT SIDE CLEAN */
+  .banner-left {
+    width: 100%;
+    align-items: center;
+    text-align: center;
+    margin-top: 0;
+  }
+
+  /* ✅ ONLY logo + heading show */
+  .logo-text {
+    display: block;
+  }
+
+  .banner-left h1 {
+    font-size: 18px;
+    margin-top: 5px;
+  }
+
+  /* ❌ HIDE unwanted items */
+  .naac,
+  .timer,
+  .register-btn {
+    display: none;
+  }
+
+  /* FORM FULL WIDTH */
   .form-box {
     max-width: 100%;
-    padding: 20px;
+    width: 100%;
+    transform: scale(1);   /* 🔥 IMPORTANT */
+    margin: 10px 0 0 0;
   }
+
 }
-@keyframes scroll {
-  from {
-    transform: translateX(0);
+@media (max-width: 768px) {
+
+  /* 🔥 CONTAINER FIX */
+  .banner .container {
+    width: 95%;
+    max-width: 100%;
+    max-height: none;   /* ❌ remove height restriction */
+    height: auto;
+    padding: 20px;
+    border-radius: 12px;
   }
-  to {
-    transform: translateX(-50%);
+
+  /* 🔥 LOGO SPACING FIX */
+  .logo-text {
+    margin-top: 10px;
   }
+
+  .logo-img {
+    height: 45px;
+    margin-top: 5px;
+  }
+
+  /* 🔥 HEADING CLEAN */
+  .banner-left h1 {
+    font-size: 18px;
+    line-height: 1.4;
+    margin-bottom: 10px;
+  }
+
+  /* 🔥 FORM FULL SIZE */
+  .form-box {
+    width: 100%;
+    max-width: 100%;
+    transform: scale(1);   /* already hai but ensure */
+    padding: 15px;
+  }
+
+  /* 🔥 INPUT TEXT VISIBLE */
+  .form-box input,
+  .dropdown-selected {
+    font-size: 14px;
+    padding: 10px;
+  }
+
+  /* 🔥 BUTTON SIZE */
+  .submit-btn {
+    font-size: 15px;
+    padding: 12px;
+  }
+
+  /* 🔥 TERMS TEXT */
+  .form-terms {
+    font-size: 12px;
+    margin-top: 6px;
+  }
+
 }
