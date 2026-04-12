@@ -62,7 +62,7 @@
   display: flex;
   flex-direction: column;
   justify-content: flex-start;  /* 🔥 top pe le aayega */
-  margin-top: -10px; /* thoda aur upar chahiye to -15px bhi kar sakti ho */
+  margin-top: -1px; /* thoda aur upar chahiye to -15px bhi kar sakti ho */
 }
 .logo-img {
   height: 50px;   /* 👈 isko kam ya zyada adjust kar sakti ho */
@@ -87,7 +87,7 @@
 .naac {
   margin-top: 7px;
   color: #044E72;
-  font-size: 17px;
+  font-size: 15px;
   letter-spacing: 1px;
   font-weight: bold;
 }
@@ -172,7 +172,8 @@
 
 .form-box h4 {
   margin-bottom: 8px;
-  font-size: 14px;
+  font-size: 16px;
+  font-weight: bold;
 }
 
 .form-box input,

@@ -1,10 +1,6 @@
 import React, { useEffect, useState } from "react";
 import "./Banner.css";
 import logo from "./logo.png";  // path adjust karo
-import LogoSlider from "./LogoSlider";
-const logos = Array.from({ length: 12 }, (_, i) =>
-  new URL(`./lg${i + 1}.png`, import.meta.url).href
-);
 
 const Banner = ({ showForm, setShowForm }) => {
 const [name, setName] = useState("");
@@ -23,10 +19,10 @@ const [selectedCollege, setSelectedCollege] = useState("");
 const [selectedCourse, setSelectedCourse] = useState("");
 
 const colleges = [
-  "Ug",
-  "Pg",
-  "Diploma",
-  "Certificate"
+  "Certificate Course",
+  "Under Graduate(UG)",
+  "Post Graduate(PG)",
+  "Diploma Course",
 ];
 
 const courses = [
@@ -135,7 +131,7 @@ const data = {
               a top university
             </h1>
 
-            <p className="naac">ONLY NAAC A+ UNIVERSITIES</p>
+            <p className="naac">ONLY NAAC A+ ACCREDITED UNIVERSITIES</p>
 
             <div className="timer">
                           <div className="time-box">
@@ -197,7 +193,7 @@ const data = {
       setCourseOpen(false); // optional
     }}
   >
-    {selectedCollege || "Select Program"}
+    {selectedCollege || "Select Level"}
   </div>
 
   {/* DROPDOWN LIST */}

@@ -4,7 +4,7 @@ import LogoSlider from "../Banner/LogoSlider";
 import img1 from "./emi1.jpeg";
 import img2 from "./emi2.jpeg";
 import img3 from "./emi3.jpeg";
-const logos = Array.from({ length: 12 }, (_, i) =>
+const logos = Array.from({ length: 21 }, (_, i) =>
   new URL(`../Banner/lg${i + 1}.png`, import.meta.url).href
 );
 
